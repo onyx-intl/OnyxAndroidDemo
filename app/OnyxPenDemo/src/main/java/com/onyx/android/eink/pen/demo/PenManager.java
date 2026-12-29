@@ -115,6 +115,8 @@ public class PenManager {
         List<Rect> excludeRectList = new ArrayList<>();
         excludeRectList.add(funcMenuExcludeRect);
         touchHelper.setLimitRect(limitRect, excludeRectList);
+        // ResumeRawDrawingRequest sets the region again on every resume and reads the list from here.
+        PenBundle.getInstance().setExcludeRectList(excludeRectList);
 
         touchHelper.openRawDrawing();
         hostSurfaceAttached = true;
